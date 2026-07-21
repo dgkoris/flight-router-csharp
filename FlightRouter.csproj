@@ -59,7 +59,11 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Models\Flight.cs" />
+    <Compile Include="Models\Journey.cs" />
+    <Compile Include="Models\JourneyLeg.cs" />
     <Compile Include="Models\Route.cs" />
+    <Compile Include="Services\DepartureTimeParser.cs" />
+    <Compile Include="Services\JourneyBuilder.cs" />
     <Compile Include="Services\JsonLoader.cs" />
     <Compile Include="Services\PathFinder.cs" />
     <Page Include="MainWindow.xaml">
