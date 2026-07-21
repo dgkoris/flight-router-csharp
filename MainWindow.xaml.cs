@@ -131,17 +131,83 @@ namespace FlightRouter
                 $"Found {journeys.Count} valid journeys, ordered by price.";
         }
 
+        private void FindShortest_Click(object sender, RoutedEventArgs e)
+        {
+            string origin;
+            string destination;
+
+            if (!TryGetLocations(out origin, out destination))
+            {
+                return;
+            }
+
+            int minimumDepartureTime;
+
+            try
+            {
+                minimumDepartureTextBox.Text =
+                    minimumDepartureTextBox.Text.Trim();
+
+                minimumDepartureTime =
+                    DepartureTimeParser.Parse(
+                        minimumDepartureTextBox.Text);
+            }
+            catch (FormatException exception)
+            {
+                MessageBox.Show(
+                    exception.Message,
+                    "Invalid departure time",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return;
+            }
+
+            ResetResults(origin, destination);
+
+            List<List<Route>> paths =
+                pathFinder.FindAllPaths(origin, destination);
+
+            List<Journey> journeys =
+                journeyBuilder.BuildJourneys(
+                    paths,
+                    minimumDepartureTime)
+                .OrderBy(journey => journey.TotalDuration)
+                .ThenBy(journey => journey.TotalPrice)
+                .ToList();
+
+            if (journeys.Count == 0)
+            {
+                summaryTextBlock.Text =
+                    $"No valid journeys exist from {origin} to {destination}.";
+
+                return;
+            }
+
+            foreach (Journey journey in journeys)
+            {
+                resultsListBox.Items.Add(FormatJourney(journey));
+            }
+
+            summaryTextBlock.Text =
+                $"Found {journeys.Count} valid journeys, ordered by duration.";
+        }
+
+        private void ClearResults()
+        {
+            resultsListBox.Items.Clear();
+            summaryTextBlock.Text = string.Empty;
+            Title = "Flight Router";
+        }
+
         private bool TryGetLocations(
             out string origin,
             out string destination)
         {
+            ClearResults();
+
             origin = originTextBox.Text = originTextBox.Text.Trim().ToUpper();
             destination = destinationTextBox.Text = destinationTextBox.Text.Trim().ToUpper();
-
-            resultsListBox.Items.Clear();
-            summaryTextBlock.Text = string.Empty;
-
-            Title = "Flight Router";
 
             if (string.IsNullOrWhiteSpace(origin) ||
                 string.IsNullOrWhiteSpace(destination))
