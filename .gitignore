@@ -62,3 +62,7 @@ nunit-*.xml
 *.user
 *.userosscache
 *.sln.docstates
+
+# NuGet packages
+packages/
+!packages.config
