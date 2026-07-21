@@ -61,6 +61,7 @@
     <Compile Include="Models\Flight.cs" />
     <Compile Include="Models\Route.cs" />
     <Compile Include="Services\JsonLoader.cs" />
+    <Compile Include="Services\PathFinder.cs" />
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
